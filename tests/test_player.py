@@ -83,6 +83,10 @@ class SpotOfflineTests(unittest.TestCase):
             self.assertEqual([x.path for x in reloaded.recent_tracks()], [t2.path, t1.path])
             self.assertEqual([x.path for x in reloaded.most_played_tracks()], [t2.path, t1.path])
 
+    @unittest.skipIf(
+        os.environ.get("CI") == "true",
+        "GitHub-hosted Windows runners have no audio output device for live playback clock",
+    )
     def test_player_engine_play_seek_pause_resume(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
