@@ -1,0 +1,24 @@
+# User library data & cached album covers (private paths/media)
+data/
+
+# PyInstaller build artifacts (binaries belong in GitHub Releases)
+build/
+dist/
+*.spec
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
